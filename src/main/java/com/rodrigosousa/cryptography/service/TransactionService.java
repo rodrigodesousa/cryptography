@@ -2,6 +2,7 @@ package com.rodrigosousa.cryptography.service;
 
 import com.rodrigosousa.cryptography.controller.dto.CreateTransactionRequest;
 import com.rodrigosousa.cryptography.controller.dto.TransactionResponse;
+import com.rodrigosousa.cryptography.controller.dto.UpdateTransactionRequest;
 import com.rodrigosousa.cryptography.entity.TransactionEntity;
 import com.rodrigosousa.cryptography.repository.TransactionRepository;
 import org.springframework.data.domain.Page;
@@ -37,5 +38,12 @@ public class TransactionService {
     public TransactionResponse findById(Long id){
         var entity = transactionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return TransactionResponse.fromEntity(entity);
+    }
+
+    public void update(Long id, UpdateTransactionRequest request) {
+        var entity = transactionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        entity.setTransactionValue(request.value());
+
+        transactionRepository.save(entity);
     }
 }

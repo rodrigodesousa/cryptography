@@ -2,6 +2,7 @@ package com.rodrigosousa.cryptography.controller;
 
 import com.rodrigosousa.cryptography.controller.dto.CreateTransactionRequest;
 import com.rodrigosousa.cryptography.controller.dto.TransactionResponse;
+import com.rodrigosousa.cryptography.controller.dto.UpdateTransactionRequest;
 import com.rodrigosousa.cryptography.service.TransactionService;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -37,5 +38,12 @@ public class TransactionController {
 
         var body = transactionService.findById(id);
         return ResponseEntity.ok(body);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> update(@PathVariable(value = "id") Long id, @RequestBody UpdateTransactionRequest request) {
+        transactionService.update(id, request);
+
+        return ResponseEntity.ok().build();
     }
 }
