@@ -46,4 +46,9 @@ public class TransactionService {
 
         transactionRepository.save(entity);
     }
+
+    public void deleteById(Long id) {
+        var entity = transactionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        transactionRepository.deleteById(entity.getId());
+    }
 }

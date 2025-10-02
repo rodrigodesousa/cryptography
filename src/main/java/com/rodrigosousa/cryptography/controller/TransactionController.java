@@ -44,6 +44,13 @@ public class TransactionController {
     public ResponseEntity<Void> update(@PathVariable(value = "id") Long id, @RequestBody UpdateTransactionRequest request) {
         transactionService.update(id, request);
 
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable(value = "id") Long id) {
+        transactionService.deleteById(id);
+
+        return ResponseEntity.noContent().build();
     }
 }
