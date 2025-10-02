@@ -31,4 +31,11 @@ public class TransactionController {
         var body = transactionService.listAll(page, pageSize);
         return ResponseEntity.ok(body);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TransactionResponse> findById(@PathVariable(value = "id") Long id) {
+
+        var body = transactionService.findById(id);
+        return ResponseEntity.ok(body);
+    }
 }

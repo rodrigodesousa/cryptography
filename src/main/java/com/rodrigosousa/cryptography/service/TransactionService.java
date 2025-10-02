@@ -6,7 +6,9 @@ import com.rodrigosousa.cryptography.entity.TransactionEntity;
 import com.rodrigosousa.cryptography.repository.TransactionRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class TransactionService {
@@ -30,5 +32,10 @@ public class TransactionService {
         var content = transactionRepository.findAll(PageRequest.of(page, pageSize));
 
         return content.map(TransactionResponse::fromEntity);
+    }
+
+    public TransactionResponse findById(Long id){
+        var entity = transactionRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return TransactionResponse.fromEntity(entity);
     }
 }
